@@ -7,6 +7,9 @@ export const formatCurrency = (amount: number): string => {
 	);
 };
 
+export const formatDate = (date: string): string =>
+	new Date(date).toLocaleDateString();
+
 export const formatPercentage = (value: number): string => {
 	return `${value.toFixed(1)}%`;
 };

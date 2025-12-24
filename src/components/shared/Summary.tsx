@@ -12,60 +12,45 @@ import {
 } from 'chart.js';
 
 import { formatCurrency, formatPercentage } from '@/src/lib/format';
+import { useExpensesStore } from '@/src/store/useExpensesStore';
+import { CATEGORIES } from '@/src/constants/categories';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-const categoriesList = [
-	{
-		id: 1,
-		amount: 1000,
-		category: 'Еда',
-		color: '#FF6B6B',
-	},
-	{
-		id: 2,
-		amount: 500,
-		category: 'Транспорт',
-		color: '#4ECDC4',
-	},
-	{
-		id: 3,
-		amount: 200,
-		category: 'Развлечения',
-		color: '#FFD166',
-	},
-	{
-		id: 4,
-		amount: 300,
-		category: 'Коммуналка',
-		color: '#06D6A0',
-	},
-	{
-		id: 5,
-		amount: 150,
-		category: 'Здоровье',
-		color: '#118AB2',
-	},
-];
-
 export const Summary: React.FC = () => {
+	const expenses = useExpensesStore(state => state.expenses);
+
 	const { totalAmount, chartData } = useMemo(() => {
-		const total = categoriesList.reduce((sum, item) => sum + item.amount, 0);
+		const grouped = CATEGORIES.map(cat => {
+			const amount = expenses
+				.filter(e => e.category === cat.id)
+				.reduce((sum, e) => sum + e.amount, 0);
+			return {
+				id: cat.id,
+				category: cat.name,
+				amount,
+				color: cat.color,
+			};
+		}).filter(item => item.amount > 0);
 
-		const data = categoriesList.map(item => ({
-			...item,
-			percentage: total > 0 ? (item.amount / total) * 100 : 0,
-		}));
+		const total = grouped.reduce((sum, item) => sum + item.amount, 0);
 
-		return { totalAmount: total, chartData: data };
-	}, []);
+		const dataWithPercentages = grouped
+			.map(item => ({
+				...item,
+				percentage: total > 0 ? (item.amount / total) * 100 : 0,
+			}))
+			.sort((a, b) => b.amount - a.amount);
+
+		return { totalAmount: total, chartData: dataWithPercentages };
+	}, [expenses]);
 
 	const pieData = {
-		labels: categoriesList.map(item => item.category),
+		labels: chartData.map(item => item.category),
 		datasets: [
 			{
-				data: categoriesList.map(item => item.amount),
-				backgroundColor: categoriesList.map(item => item.color),
+				data: chartData.map(item => item.amount),
+				backgroundColor: chartData.map(item => item.color),
 				hoverBorderColor: '#ffffff',
 			},
 		],
@@ -109,39 +94,41 @@ export const Summary: React.FC = () => {
 				</span>
 			</div>
 
-			<div className='flex flex-col gap-5 p-5 bg-white border border-[#EFF3F6] rounded-2xl'>
-				<div className='flex justify-center items-center'>
-					<div className='w-full max-w-[320px] mx-auto'>
-						<div className='relative' style={{ paddingBottom: '100%' }}>
-							<div className='absolute inset-0'>
-								<Doughnut data={pieData} options={options} />
+			{chartData.length > 0 && (
+				<div className='flex flex-col gap-5 p-5 bg-white border border-[#EFF3F6] rounded-2xl'>
+					<div className='flex justify-center items-center'>
+						<div className='w-full max-w-[320px] mx-auto'>
+							<div className='relative' style={{ paddingBottom: '100%' }}>
+								<div className='absolute inset-0'>
+									<Doughnut data={pieData} options={options} />
+								</div>
 							</div>
 						</div>
 					</div>
+
+					<ul className='flex flex-col gap-2'>
+						{chartData.map((item, index) => (
+							<React.Fragment key={item.id}>
+								<li className='flex justify-between items-center'>
+									<span className='text-gray-800'>{item.category}</span>
+
+									<p className='text-right'>
+										<span className='opacity-50 mr-1'>
+											{formatPercentage(item.percentage)} /
+										</span>
+										<span className='font-medium text-gray-900'>
+											{formatCurrency(item.amount)}
+										</span>
+									</p>
+								</li>
+								{index < chartData.length - 1 && (
+									<hr className='border-b-0 border-[#eff3f6]' />
+								)}
+							</React.Fragment>
+						))}
+					</ul>
 				</div>
-
-				<ul className='flex flex-col gap-2'>
-					{chartData.map((item, index) => (
-						<React.Fragment key={item.id}>
-							<li className='flex justify-between items-center'>
-								<span className='text-gray-800'>{item.category}</span>
-
-								<p className='text-right'>
-									<span className='opacity-50 mr-1'>
-										{formatPercentage(item.percentage)} /
-									</span>
-									<span className='font-medium text-gray-900'>
-										{formatCurrency(item.amount)}
-									</span>
-								</p>
-							</li>
-							{index < chartData.length - 1 && (
-								<hr className='border-b-0 border-[#eff3f6]' />
-							)}
-						</React.Fragment>
-					))}
-				</ul>
-			</div>
+			)}
 		</div>
 	);
 };

@@ -10,10 +10,6 @@ export default function Home() {
 			<div className='flex flex-col gap-4'>
 				<ExpenseList />
 			</div>
-
-			{/* <Modal title='Добавить расход' isOpen={true} onClose={handleClose}>
-				Content
-			</Modal> */}
 		</div>
 	);
 }

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Manrope } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/src/lib/utils';
-import { Header } from '@/src/components/shared';
+import { CreateExpense, Header } from '@/src/components/shared';
 import { Container } from '@/src/components/ui';
 
 const manropeSans = Manrope({
@@ -27,6 +27,7 @@ export default function RootLayout({
 				<div className='flex flex-col gap-5'>
 					<Header />
 					<Container className='px-0'>{children}</Container>
+					<CreateExpense />
 				</div>
 			</body>
 		</html>

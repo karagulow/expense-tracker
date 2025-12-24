@@ -1,4 +1,4 @@
-const CATEGORIES = [
+export const CATEGORIES = [
 	{ id: 'food', name: 'Еда' },
 	{ id: 'transport', name: 'Транспорт' },
 	{ id: 'entertainment', name: 'Развлечения' },

@@ -3,5 +3,8 @@
 body {
 	background: #fafafa;
 	color: #001a34;
-	font-family: 'Inter', sans-serif;
+
+	font-family: 'Manrope', sans-serif;
+	font-size: 16px !important;
+	font-weight: 500;
 }

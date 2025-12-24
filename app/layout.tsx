@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Manrope } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/src/lib/utils';
 import { Header } from '@/src/components/shared';
+import { Container } from '@/src/components/ui';
 
-const interSans = Inter({
-	variable: '--font-inter-sans',
+const manropeSans = Manrope({
+	variable: '--font-manrope-sans',
 	subsets: ['latin', 'cyrillic'],
 });
 
@@ -22,10 +23,10 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang='ru'>
-			<body className={cn(interSans.variable, 'antialiased')}>
-				<div>
+			<body className={cn(manropeSans.variable, 'antialiased')}>
+				<div className='flex flex-col gap-5'>
 					<Header />
-					<div>{children}</div>
+					<Container className='px-0'>{children}</Container>
 				</div>
 			</body>
 		</html>

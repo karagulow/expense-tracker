@@ -6,12 +6,20 @@ import { ExpenseItem } from './ExpenseItem';
 export const ExpenseList: React.FC = () => {
 	const expenses = useExpensesStore(state => state.expenses);
 	const amountFilter = useExpensesStore(state => state.amountFilter);
+	const categoryFilter = useExpensesStore(state => state.categoryFilter);
 
 	const filteredExpenses = expenses.filter(expense => {
 		const { from, to } = amountFilter;
 
 		if (from !== undefined && expense.amount < from) return false;
 		if (to !== undefined && expense.amount > to) return false;
+
+		if (
+			categoryFilter.length > 0 &&
+			!categoryFilter.includes(expense.category)
+		) {
+			return false;
+		}
 
 		return true;
 	});

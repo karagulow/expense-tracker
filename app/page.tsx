@@ -1,6 +1,11 @@
 'use client';
 
-import { AmountFilter, ExpenseList, Summary } from '@/src/components/shared';
+import {
+	AmountFilter,
+	CategoryFilter,
+	ExpenseList,
+	Summary,
+} from '@/src/components/shared';
 
 export default function Home() {
 	return (
@@ -8,7 +13,10 @@ export default function Home() {
 			<Summary />
 
 			<div className='flex flex-col gap-4'>
-				<AmountFilter />
+				<div className='flex flex-col gap-4 px-5 sm:px-0'>
+					<CategoryFilter />
+					<AmountFilter />
+				</div>
 				<ExpenseList />
 			</div>
 		</div>

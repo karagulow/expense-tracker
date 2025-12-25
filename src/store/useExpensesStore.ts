@@ -6,16 +6,19 @@ import { v4 as uuidv4 } from 'uuid';
 interface ExpensesState {
 	expenses: Expense[];
 
-	addExpense: (expense: ExpenseFormValues) => void;
-	updateExpense: (id: string, expense: ExpenseFormValues) => void;
-	removeExpense: (id: string) => void;
-
 	amountFilter: {
 		from?: number;
 		to?: number;
 	};
 
+	categoryFilter: string[];
+
+	addExpense: (expense: ExpenseFormValues) => void;
+	updateExpense: (id: string, expense: ExpenseFormValues) => void;
+	removeExpense: (id: string) => void;
+
 	setAmountFilter: (filter: { from?: number; to?: number }) => void;
+	setCategoryFilter: (filter: string[]) => void;
 }
 
 export const useExpensesStore = create<ExpensesState>()(
@@ -26,6 +29,7 @@ export const useExpensesStore = create<ExpensesState>()(
 				from: undefined,
 				to: undefined,
 			},
+			categoryFilter: [],
 
 			addExpense: data =>
 				set(state => ({
@@ -57,6 +61,11 @@ export const useExpensesStore = create<ExpensesState>()(
 						...state.amountFilter,
 						...filter,
 					},
+				})),
+
+			setCategoryFilter: filter =>
+				set(() => ({
+					categoryFilter: filter,
 				})),
 		}),
 		{

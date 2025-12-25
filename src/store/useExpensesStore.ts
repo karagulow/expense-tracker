@@ -5,15 +5,27 @@ import { v4 as uuidv4 } from 'uuid';
 
 interface ExpensesState {
 	expenses: Expense[];
+
 	addExpense: (expense: ExpenseFormValues) => void;
 	updateExpense: (id: string, expense: ExpenseFormValues) => void;
 	removeExpense: (id: string) => void;
+
+	amountFilter: {
+		from?: number;
+		to?: number;
+	};
+
+	setAmountFilter: (filter: { from?: number; to?: number }) => void;
 }
 
 export const useExpensesStore = create<ExpensesState>()(
 	persist(
 		set => ({
 			expenses: [],
+			amountFilter: {
+				from: undefined,
+				to: undefined,
+			},
 
 			addExpense: data =>
 				set(state => ({
@@ -37,6 +49,14 @@ export const useExpensesStore = create<ExpensesState>()(
 			removeExpense: id =>
 				set(state => ({
 					expenses: state.expenses.filter(e => e.id !== id),
+				})),
+
+			setAmountFilter: filter =>
+				set(state => ({
+					amountFilter: {
+						...state.amountFilter,
+						...filter,
+					},
 				})),
 		}),
 		{

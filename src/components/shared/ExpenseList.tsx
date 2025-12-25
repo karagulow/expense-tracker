@@ -5,8 +5,18 @@ import { ExpenseItem } from './ExpenseItem';
 
 export const ExpenseList: React.FC = () => {
 	const expenses = useExpensesStore(state => state.expenses);
+	const amountFilter = useExpensesStore(state => state.amountFilter);
 
-	const sortedExpenses = [...expenses].sort(
+	const filteredExpenses = expenses.filter(expense => {
+		const { from, to } = amountFilter;
+
+		if (from !== undefined && expense.amount < from) return false;
+		if (to !== undefined && expense.amount > to) return false;
+
+		return true;
+	});
+
+	const sortedExpenses = [...filteredExpenses].sort(
 		(a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
 	);
 

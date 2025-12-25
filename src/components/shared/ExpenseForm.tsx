@@ -8,6 +8,7 @@ import { CATEGORIES } from '@/src/constants/categories';
 import { ExpenseFormValues } from '@/src/types/expense';
 import { useExpenseForm } from '@/src/hooks/useExpenseForm';
 import { useExpensesStore } from '@/src/store/useExpensesStore';
+import { expenseFormValidation } from '@/src/validations/expenseForm';
 
 export const ExpenseForm: React.FC = () => {
 	const addExpense = useExpensesStore(state => state.addExpense);
@@ -53,7 +54,7 @@ export const ExpenseForm: React.FC = () => {
 					label='Категория'
 					error={errors.category?.message}
 					defaultValue=''
-					{...register('category')}
+					{...register('category', expenseFormValidation.category)}
 				>
 					<option value='' disabled>
 						Выберите категорию
@@ -70,14 +71,14 @@ export const ExpenseForm: React.FC = () => {
 					type='date'
 					max={today}
 					error={errors.date?.message}
-					{...register('date')}
+					{...register('date', expenseFormValidation.date)}
 				/>
 
 				<Textarea
 					label='Описание'
 					rows={3}
 					error={errors.description?.message}
-					{...register('description')}
+					{...register('description', expenseFormValidation.description)}
 				/>
 			</div>
 

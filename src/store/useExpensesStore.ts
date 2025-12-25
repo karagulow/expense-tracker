@@ -6,6 +6,7 @@ import { v4 as uuidv4 } from 'uuid';
 interface ExpensesState {
 	expenses: Expense[];
 	addExpense: (expense: ExpenseFormValues) => void;
+	updateExpense: (id: string, expense: ExpenseFormValues) => void;
 	removeExpense: (id: string) => void;
 }
 
@@ -24,6 +25,13 @@ export const useExpensesStore = create<ExpensesState>()(
 						},
 						...state.expenses,
 					],
+				})),
+
+			updateExpense: (id, data) =>
+				set(state => ({
+					expenses: state.expenses.map(e =>
+						e.id === id ? { ...e, ...data } : e
+					),
 				})),
 
 			removeExpense: id =>

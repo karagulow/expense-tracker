@@ -5,29 +5,38 @@ import React from 'react';
 import { Button, Input, Select, Textarea } from '../ui';
 
 import { CATEGORIES } from '@/src/constants/categories';
-import { ExpenseFormValues } from '@/src/types/expense';
+import { Expense, ExpenseFormValues } from '@/src/types/expense';
 import { useExpenseForm } from '@/src/hooks/useExpenseForm';
 import { useExpensesStore } from '@/src/store/useExpensesStore';
 import { expenseFormValidation } from '@/src/validations/expenseForm';
 
-export const ExpenseForm: React.FC = () => {
+interface Props {
+	expense?: Expense;
+}
+
+export const ExpenseForm: React.FC<Props> = ({ expense }) => {
 	const addExpense = useExpensesStore(state => state.addExpense);
+	const updateExpense = useExpensesStore(state => state.updateExpense);
 
 	const {
 		register,
 		handleSubmit,
-		formState: { errors, isValid },
+		formState: { errors, isValid, isDirty },
 		reset,
 		focusAmount,
 		amountRegister,
 		amountRegisterRef,
 		amountRef,
-	} = useExpenseForm();
+	} = useExpenseForm(expense);
 
 	const onSubmit = (data: ExpenseFormValues) => {
-		addExpense(data);
-		reset();
-		focusAmount();
+		if (expense) {
+			updateExpense(expense.id, data);
+		} else {
+			addExpense(data);
+			reset();
+			focusAmount();
+		}
 	};
 
 	const today = new Date().toISOString().split('T')[0];
@@ -82,8 +91,11 @@ export const ExpenseForm: React.FC = () => {
 				/>
 			</div>
 
-			<Button type='submit' disabled={!isValid}>
-				Добавить
+			<Button
+				type='submit'
+				disabled={expense ? !isDirty || !isValid : !isValid}
+			>
+				{expense ? 'Сохранить' : 'Добавить'}
 			</Button>
 		</form>
 	);

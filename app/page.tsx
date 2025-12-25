@@ -1,7 +1,7 @@
 'use client';
 
 import {
-	AmountFilter,
+	DateFilter,
 	CategoryFilter,
 	ExpenseList,
 	Summary,
@@ -15,7 +15,7 @@ export default function Home() {
 			<div className='flex flex-col gap-4'>
 				<div className='flex flex-col gap-4 px-5 sm:px-0'>
 					<CategoryFilter />
-					<AmountFilter />
+					<DateFilter />
 				</div>
 				<ExpenseList />
 			</div>

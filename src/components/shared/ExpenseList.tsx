@@ -5,14 +5,20 @@ import { ExpenseItem } from './ExpenseItem';
 
 export const ExpenseList: React.FC = () => {
 	const expenses = useExpensesStore(state => state.expenses);
-	const amountFilter = useExpensesStore(state => state.amountFilter);
+	const dateFilter = useExpensesStore(state => state.dateFilter);
 	const categoryFilter = useExpensesStore(state => state.categoryFilter);
 
 	const filteredExpenses = expenses.filter(expense => {
-		const { from, to } = amountFilter;
+		const { from, to } = dateFilter;
+		const expenseDate = new Date(expense.date).getTime();
 
-		if (from !== undefined && expense.amount < from) return false;
-		if (to !== undefined && expense.amount > to) return false;
+		if (from && expenseDate < new Date(from).getTime()) {
+			return false;
+		}
+
+		if (to && expenseDate > new Date(to).getTime()) {
+			return false;
+		}
 
 		if (
 			categoryFilter.length > 0 &&
